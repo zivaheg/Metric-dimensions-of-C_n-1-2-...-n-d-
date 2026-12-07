@@ -16,9 +16,9 @@
 
 \pgfplotsset{compat=1.18}
 
-\geometry{margin=2.15cm}
+\geometry{margin=2cm}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{0.45em}
+\setlength{\parskip}{0.35em}
 \renewcommand{\arraystretch}{1.12}
 
 \newcommand{\Cn}{C_n(1,2,\ldots,n-d)}
@@ -178,7 +178,9 @@ $d$ & $n_{\min}$ & $n_{\max}$ & št. & naslednji izid\\
 
 Skupaj je v datoteki 1678 vrstic: 1666 optimalnih in certificiranih
 rezultatov, 11 časovnih prekinitev ter ena napaka reševalnika. Podvojene
-optimalne instance ne obstajajo. Znani formuli
+optimalne instance ne obstajajo. \textbf{Oznaka deljivosti:} zapis
+$a\mid b$ pomeni, da $a$ deli $b$, $a\nmid b$ pa, da $a$ ne deli $b$
+(npr. $3\mid12$ in $3\nmid13$). Znani formuli
 \begin{align}
  M_4(n)&=\left\lceil\frac{2n}{5}\right\rceil &&(n\geq10),\label{eq:d4}\\
  M_5(n)&=
@@ -411,7 +413,7 @@ niti ene nove primerjave. To je glavna razlika glede na $d=13$ in $d=14$.
 \begin{tikzpicture}
 \begin{axis}[
   width=0.92\textwidth,
-  height=5.8cm,
+  height=5.5cm,
   xmin=30, xmax=86,
   ymin=8.7, ymax=11.3,
   ytick={9,10,11},
@@ -467,6 +469,7 @@ vrednosti ali izboljšati model, saj trenutni podatki še ne ločijo med
 pozno stabilizacijo in drugačnim periodičnim vzorcem.
 
 \begin{thebibliography}{9}
+\small
 
 \bibitem{navodila}
 R.~Škrekovski in A.~Kolar-Požun,
@@ -490,10 +493,10 @@ Discussiones Mathematicae Graph Theory 40 (2020), 67--76.
 
 \end{thebibliography}
 
-\section*{Izjava o uporabi orodij}
-Pri programiranju, urejanju besedila in pripravi osnutka poročila so bila
-uporabljena orodja umetne inteligence. Matematične trditve, izračune in
-končno besedilo so avtorice pregledale ter zanje prevzemajo
-odgovornost.
+\medskip
+\noindent{\small\textbf{Izjava o uporabi orodij.}
+Pri programiranju in pripravi osnutka so bila uporabljena orodja umetne
+inteligence; avtorice so vse izračune in končno besedilo pregledale ter
+zanje prevzemajo odgovornost.\par}
 
 \end{document}
