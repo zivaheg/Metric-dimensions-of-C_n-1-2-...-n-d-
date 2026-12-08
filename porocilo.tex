@@ -41,9 +41,9 @@ kot celoštevilski linearni program in ga reševale z reševalnikom HiGHS v
 okolju SageMath. Izračunale smo 1666 dokazano optimalnih rešitev. V vseh
 primerih je vrnjeno množico dodatno preveril neodvisni pregled metričnih
 podpisov. Na izračunanem območju nismo našle protiprimera Domnevi~1;
-ujemata se tudi domnevana pogoja za enakost. Za $6\leq d\leq12$ smo našle
-preproste periodične formule, ki se ujemajo z vsemi rezultati od navedenega
-praga naprej. Za $d=13,14$ se kaže možna stabilizacija, vendar je preverjeno
+ujemata se tudi domnevana pogoja za enakost. Za $6\leq d\leq12$ in $d=14$
+smo našle periodične formule, ki se ujemajo z vsemi rezultati od navedenega
+praga naprej. Za $d=13$ se kaže možna stabilizacija, vendar je preverjeno
 območje še kratko. Za $d=15$ razpoložljivi podatki še ne podpirajo
 zanesljive formule.
 \end{abstract}
@@ -279,7 +279,7 @@ kjer naravno izbiro koraka in prirastka predlaga Domneva~1:
 \end{equation}
 Konstanta $c_r$ je odvisna samo od ostanka $r$.
 
-\subsection{Najbolj podprte formule: \texorpdfstring{$6\leq d\leq12$}{6 <= d <= 12}}
+\subsection{Najbolj podprte formule}
 
 Naslednje formule se ujemajo z vsako optimalno vrednostjo v navedenem
 strnjenem intervalu. Beseda \emph{domnevamo} je bistvena: gre za formule,
@@ -301,6 +301,7 @@ $d$ & predlagana formula & najmanjši $n$ & največji $n$ & št. ujemanj\\
 10 & $M_{10}(n)=\lceil4n/11\rceil$ & 51 & 134 & 84\\
 11 & $M_{11}(n)=\lfloor n/3\rfloor+4$ za $3\nmid n$, sicer $n/3$ & 62 & 162 & 101\\
 12 & formula~\eqref{eq:d12} & 71 & 135 & 65\\
+14 & $M_{14}(n)=\lfloor n/3\rfloor+5$ za $3\nmid n$, sicer $n/3$ & 107 & 133 & 27\\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -368,17 +369,24 @@ $d$ & $p_d$ & $a_d$ & št. primerjav & odstopanja & po zadnjem odstopanju\\
 \end{table}
 
 Za $d=13$ se od $n=105$ do 142 ujema kandidat
-$M_{13}(n)=\lceil5n/14\rceil$; za $d=14$ se od $n=107$ do 133 ujema
+$M_{13}(n)=\lceil5n/14\rceil$. Podprt je s 24 primerjavami rekurzije po
+zadnjem odstopanju, zato ga za zdaj obravnavamo kot predhodnega kandidata.
+
+Za $d=14$ je zadnja izjema pri $n=106$. Za vseh 27 zaporednih izračunanih
+vrednosti od $n=107$ do $n=133$ velja
 \[
- M_{14}(n)=
+ M_{14}(n)=\left\lfloor\frac n3\right\rfloor+c_r,
+ \qquad r=n\bmod3,
+ \qquad
+ c_r=
  \begin{cases}
- n/3,&3\mid n,\\
- \lfloor n/3\rfloor+5,&3\nmid n.
+ 0,&r=0,\\
+ 5,&r\in\{1,2\}.
  \end{cases}
 \]
-Vsaka formula je po zadnjem odstopanju podprta samo s 24 primerjavami
-rekurzije. Zato ju obravnavamo kot predhodna kandidata, ne kot enako dobro
-podprti formuli kot pri manjših $d$.
+To je devet celih period dolžine 3 oziroma 24 preverjenih parov v rekurziji
+$M_{14}(n+3)=M_{14}(n)+1$. Formulo zato vključujemo med računske domneve;
+brez matematičnega dokaza je še ne moremo obravnavati kot izrek.
 
 \section{Zakaj za \texorpdfstring{$d=15$}{d = 15} še ne predlagamo formule}
 
@@ -459,7 +467,8 @@ Eksaktni izračuni potrjujejo pravilnost implementacije na znanih formulah
 za $d=4,5$ in dajejo 1666 certificiranih vrednosti za $4\leq d\leq15$.
 Domneva~1 in njena pogoja za enakost sta prestala vse izvedene preizkuse.
 Najjasnejši novi računski rezultat so periodične formule za
-$6\leq d\leq12$, skupaj z opaženimi pragovi, od katerih naprej veljajo.
+$6\leq d\leq12$ in $d=14$, skupaj z opaženimi pragovi, od katerih naprej
+veljajo.
 
 Naslednji matematični korak ni risanje daljših grafov, ampak dokaz
 rekurzij. Smiselna smer je konstruirati razrešujočo množico za $n+p_d$ iz
