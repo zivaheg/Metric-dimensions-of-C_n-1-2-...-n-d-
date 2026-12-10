@@ -40,8 +40,9 @@ $C_n(1,2,\ldots,n-d)$ za $4\leq d\leq15$ in $n>2d$. Problem smo zapisale
 kot celoštevilski linearni program in ga reševale z reševalnikom HiGHS v
 okolju SageMath. Izračunale smo 1666 dokazano optimalnih rešitev. V vseh
 primerih je vrnjeno množico dodatno preveril neodvisni pregled metričnih
-podpisov. Na izračunanem območju nismo našle protiprimera Domnevi~1;
-ujemata se tudi domnevana pogoja za enakost. Za $6\leq d\leq12$ in $d=14$
+podpisov. Na izračunanem območju nismo našle protiprimera Domnevi~1; pogoj za
+enakost se ujema pri nezaokroženi meji, pri zaokroženi pa za
+$d\equiv0\pmod3$ ne. Za $6\leq d\leq12$ in $d=14$
 smo našle periodične formule, ki se ujemajo z vsemi rezultati od navedenega
 praga naprej. Za $d=13$ se kaže možna stabilizacija, vendar je preverjeno
 območje še kratko. Za $d=15$ razpoložljivi podatki še ne podpirajo
@@ -107,7 +108,7 @@ $v_4$ & $(1,1,1,0)$ & &\\
 \end{tabular}
 \end{center}
 
-Vseh devet podpisov je različnih, zato je $W$ razrešujoča množica in
+Vseh devet podpisov je različnih, zato je $W$ razrešujoča množica in 
 $M_4(9)\leq4$. Eksaktni model obenem dokaže, da razrešujoča množica s
 tremi vozlišči ne obstaja, zato je $M_4(9)=4$.
 
@@ -252,8 +253,43 @@ Na primer, za $(n,d)=(23,6)$ je $2d-1=11$ in $2d/3=4$, zato
  B(23,6)=\frac{23}{11}\cdot4=\frac{92}{11}.
 \]
 Ker je metrična dimenzija celo število, mora biti vsaj 9; eksaktni model
-da vrednost 10. Razlika do neokrožene meje je
+da vrednost 10. Razlika do nezaokrožene meje je
 $10-92/11=18/11$.
+
+\subsection{Zaokrožena meja}
+
+Navodila dopuščajo zaokrožitev meje navzgor. Pri $d\not\equiv0\pmod3$ je
+meja že celo število, pri $d\equiv0\pmod3$ pa je $B(n,d)$ celo število
+natanko takrat, ko $(2d-1)\mid n$, saj sta $2d$ in $2d-1$ tuji števili.
+Enakost $M_d(n)=\lceil B(n,d)\rceil$ je zato šibkejša zahteva od
+$M_d(n)=B(n,d)$, kar pri preverjanju karakterizacije enakosti ni
+zanemarljivo.
+
+\begin{table}[ht]
+\centering
+\caption{Nezaokrožena in zaokrožena meja pri $d\equiv0\pmod3$.}
+\label{tab:zaokrozena}
+\small
+\begin{tabular}{rrrrrl}
+\toprule
+$d$ & $n$ & $B(n,d)$ & $\lceil B(n,d)\rceil$ & $M_d(n)$ & pogoj deljivosti\\
+\midrule
+6  & 22 & $8$      & 8  & 8  & $11\mid22$\\
+6  & 72 & $288/11$ & 27 & 27 & $11\nmid72$\\
+6  & 74 & $296/11$ & 27 & 28 & $11\nmid74$\\
+9  & 75 & $450/17$ & 27 & 27 & $17\nmid75$\\
+12 & 79 & $632/23$ & 28 & 28 & $23\nmid79$\\
+15 & 71 & $710/29$ & 25 & 25 & $29\nmid71$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Med 1666 primeri jih ima 431 parameter $d\equiv0\pmod3$. V 23 od teh velja
+$(2d-1)\mid n$ in meja je celo število, v preostalih 408 je meja ulomek.
+V 100 od teh 408 primerov ($d=6$: 55, $d=9$: 21, $d=12$: 15, $d=15$: 9) je
+metrična dimenzija enaka zaokroženi meji, čeprav pogoj deljivosti ni
+izpolnjen. Karakterizacija enakosti iz Domneve~1 torej velja za
+nezaokroženo mejo, za zaokroženo pa pri $d\equiv0\pmod3$ ne.
 
 \section{Formule, opažene v podatkih}
 
@@ -388,6 +424,47 @@ To je devet celih period dolžine 3 oziroma 24 preverjenih parov v rekurziji
 $M_{14}(n+3)=M_{14}(n)+1$. Formulo zato vključujemo med računske domneve;
 brez matematičnega dokaza je še ne moremo obravnavati kot izrek.
 
+\subsection{Formule in Domneva 1}
+
+V vseh formulah je $c_0=0$. Pri $d\equiv0$ in $d\equiv1\pmod3$ je $p_d$
+enak periodi iz Domneve~1, zato formula pri $p_d\mid n$ da natanko
+$B(n,d)$. Pri $d\equiv2\pmod3$ je $p_d=3$ delitelj $d+1$ in enakost
+dobimo, ko $(d+1)\mid n$.
+
+Namesto izračunanih vrednosti smo zato z mejo primerjale kar formule.
+Razlika med formulo in mejo je periodična, zato zadošča preveriti dovolj
+dolg interval; vzele smo tisoč zaporednih vrednosti $n$ nad pragom $N_d$.
+
+\begin{table}[ht]
+\centering
+\caption{Primerjava formul z Domnevo~1 na tisoč vrednostih $n\geq N_d$.}
+\label{tab:formule-domneva}
+\small
+\begin{tabular}{rrrrr}
+\toprule
+$d$ & $p_d$ & $N_d$ & kršitev neenakosti & odstopanj od enakosti\\
+\midrule
+6  & 11 & 13  & 0 & 0\\
+7  & 8  & 15  & 0 & 0\\
+8  & 3  & 29  & 0 & 0\\
+9  & 17 & 36  & 0 & 0\\
+10 & 11 & 51  & 0 & 0\\
+11 & 3  & 62  & 0 & 0\\
+12 & 23 & 71  & 0 & 0\\
+13$^{*}$ & 14 & 105 & 0 & 0\\
+14 & 3  & 107 & 0 & 0\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\small $^{*}$ za $d=13$ gre za kandidata, ne za formulo iz
+tabele~\ref{tab:formule}.}
+\end{table}
+
+Če formule iz tabele~\ref{tab:formule} in kandidat za $d=13$ veljajo,
+Domneva~1 skupaj s pogojem za enakost velja za vse $n\geq N_d$, in ne le na
+izračunanem območju.
+
 \section{Zakaj za \texorpdfstring{$d=15$}{d = 15} še ne predlagamo formule}
 
 Za $d=15$ bi splošni vzorec zahteval
@@ -465,10 +542,11 @@ $115\leq n\leq143$, ki ga trenutna petminutna časovna omejitev ni dosegla.
 
 Eksaktni izračuni potrjujejo pravilnost implementacije na znanih formulah
 za $d=4,5$ in dajejo 1666 certificiranih vrednosti za $4\leq d\leq15$.
-Domneva~1 in njena pogoja za enakost sta prestala vse izvedene preizkuse.
-Najjasnejši novi računski rezultat so periodične formule za
+Neenakost iz Domneve~1 velja v vseh izračunanih primerih, pogoj za enakost
+pa pri nezaokroženi meji. Najjasnejši novi računski rezultat so periodične formule za
 $6\leq d\leq12$ in $d=14$, skupaj z opaženimi pragovi, od katerih naprej
-veljajo.
+veljajo. Če bi jih uspeli dokazati, bi Domneva~1 skupaj z
+enakostjo veljala za vse $n\geq N_d$.
 
 Naslednji matematični korak ni risanje daljših grafov, ampak dokaz
 rekurzij. Smiselna smer je konstruirati razrešujočo množico za $n+p_d$ iz
