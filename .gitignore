@@ -17,6 +17,7 @@ Desktop.ini
 *.bak
 *.swp
 *~
+/kernel_commands.txt
 
 # LaTeX build artifacts
 *.aux
