@@ -37,46 +37,48 @@
 \begin{abstract}
 Obravnavamo metrično dimenzijo usmerjenih cirkulantnih grafov
 $C_n(1,2,\ldots,n-d)$ za $4\leq d\leq15$ in $n>2d$. Problem smo zapisale
-kot celoštevilski linearni program in ga reševale z reševalnikom HiGHS v
-okolju SageMath. Izračunale smo 1666 dokazano optimalnih rešitev. V vseh
-primerih je vrnjeno množico dodatno preveril neodvisni pregled metričnih
-podpisov. Na izračunanem območju nismo našle protiprimera Domnevi~1; pogoj za
-enakost se ujema pri nezaokroženi meji, pri zaokroženi pa za
-$d\equiv0\pmod3$ ne. Za $6\leq d\leq14$ smo našle periodične formule,
-ki se ujemajo z vsemi rezultati od navedenega praga naprej. Pri $d=13$ je preverjeno območje
-nekoliko krajše, zato je ta domneva manj podprta z računskimi rezultati.Za $d=15$ razpoložljivi podatki še ne podpirajo
+kot celoštevilski linearni program in ga reševale z reševalnikom HiGHS.
+Izračunale smo 1666 dokazano optimalnih rešitev. V vseh primerih smo vrnjeno
+množico dodatno preverile z ločenim pregledom metričnih podpisov. Na
+izračunanem območju nismo našle protiprimera za Domnevo~1. Pogoj za enakost
+se z njo ujema pri nezaokroženi meji, pri zaokroženi pa za
+$d\equiv0\pmod3$ ne. Za $6\leq d\leq14$ smo našle periodične formule, ki se
+ujemajo z vsemi rezultati od navedenega praga naprej. Pri $d=13$ je
+preverjeno območje nekoliko krajše, zato je ta domneva manj podprta z
+računskimi rezultati. Za $d=15$ razpoložljivi podatki še ne podpirajo
 zanesljive formule.
 \end{abstract}
 
 \section{Problem in osnovne definicije}
 
 Usmerjeni cirkulantni graf $C_n(a_1,\ldots,a_k)$ ima vozlišča
-$v_0,\ldots,v_{n-1}$. Za vsak generator $a_j$ vsebuje lok
+$v_0,\ldots,v_{n-1}$. Za vsak generator $a_j$ in vsak indeks $i$ vsebuje lok
 \[
   v_i\longrightarrow v_{(i+a_j)\bmod n}.
 \]
-V projektu obravnavamo graf $\Cn$. Parameter $d$ torej določa manjkajoče
-generatorje; število vključenih generatorjev je $n-d$. To razlikovanje je
-pomembno, ker starejši viri z isto črko pogosto označujejo število
-vključenih generatorjev.
+V projektu obravnavamo graf $\Cn$. Vključenih je $n-d$ generatorjev,
+izpuščenih pa $d-1$. Pri primerjavi z literaturo moramo biti pozorne na
+oznake, saj nekateri viri namesto $d$ uporabljajo parameter $k=n-d$, ki je
+največji vključeni generator~\cite{popovic,mazej}. Usmerjene cirkulantne
+grafe z dvema generatorjema je obravnaval tudi Vetrík~\cite{vetrik}.
 
 Za vozlišči $u,v$ naj bo $d_G(u,v)$ dolžina najkrajše usmerjene poti od
 $u$ do $v$. Smer je pomembna, zato na splošno $d_G(u,v)\ne d_G(v,u)$.
-Če je $W=(w_1,\ldots,w_z)$ urejena množica izbranih vozlišč, je metrični
-podpis vozlišča $v$
+Naj bo $W=\{w_1,\ldots,w_z\}$ množica izbranih vozlišč, zapisana v
+poljubnem vrstnem redu. Metrični podpis vozlišča $v$ je
 \[
   r(W\mid v)=\bigl(d_G(w_1,v),\ldots,d_G(w_z,v)\bigr).
 \]
 Množica $W$ je \emph{razrešujoča}, če so podpisi vseh vozlišč paroma
 različni. Metrična dimenzija $\dimenzija(G)$ je najmanjša možna moč take
-množice. Zaradi krajšega zapisa bomo uporabljale
+množice. Zaradi krajšega zapisa bomo uporabljale oznako
 \[
   M_d(n)=\dimenzija\bigl(C_n(1,2,\ldots,n-d)\bigr).
 \]
 
 \subsection{Ključna poenostavitev razdalje}
 
-V navodilih je predpostavljeno $n>2d$. Naj bo
+V navodilih je postavljen pogoj $n>2d$. Naj bo
 $\delta=(j-i)\bmod n$. Tedaj velja
 \begin{equation}
  d_G(v_i,v_j)=
@@ -87,11 +89,13 @@ $\delta=(j-i)\bmod n$. Tedaj velja
  \end{cases}
  \label{eq:razdalja}
 \end{equation}
-Razdaljo zato izračunamo neposredno iz modularne razlike; iskanje
-najkrajših poti ni potrebno. Vsaka koordinata podpisa je samo 0, 1 ali 2.
+To je poseben primer splošne formule za razdaljo v usmerjenem cirkulantnem
+grafu~\cite{popovic}. Razdaljo zato izračunamo neposredno iz modularne
+razlike; najkrajših poti ni treba iskati. Vsaka koordinata podpisa je samo
+0, 1 ali 2.
 
 Kot majhen primer vzemimo $C_9(1,2,3,4,5)$, torej $d=4$. Množica
-$W=(v_0,v_1,v_2,v_4)$ da naslednje podpise.
+$W=\{v_0,v_1,v_2,v_4\}$ določa naslednje podpise.
 
 \begin{center}
 \begin{tabular}{c@{\qquad}c|c@{\qquad}c}
@@ -107,7 +111,7 @@ $v_4$ & $(1,1,1,0)$ & &\\
 \end{tabular}
 \end{center}
 
-Vseh devet podpisov je različnih, zato je $W$ razrešujoča množica in 
+Vseh devet podpisov je različnih, zato je $W$ razrešujoča množica in
 $M_4(9)\leq4$. Eksaktni model obenem dokaže, da razrešujoča množica s
 tremi vozlišči ne obstaja, zato je $M_4(9)=4$.
 
@@ -122,43 +126,47 @@ Za vsako možno izbrano vozlišče uvedemo binarno spremenljivko
 \]
 Za različni vozlišči $v_u,v_v$ naj bo
 \[
- D_{u,v}=\{w: d_G(v_w,v_u)\ne d_G(v_w,v_v)\}
+ D_{u,v}=\{w\in\{0,\ldots,n-1\}: d_G(v_w,v_u)\ne d_G(v_w,v_v)\}
 \]
-množica vseh vozlišč, ki ta par ločijo. Vsak par mora ločiti vsaj eno
-izbrano vozlišče. Dobimo naslednji celoštevilski linearni program:
+množica vseh indeksov vozlišč, ki ta par ločijo. Vsak par mora ločiti vsaj
+eno izbrano vozlišče. Dobimo naslednji celoštevilski linearni program:
 \begin{align}
  \text{minimiziraj}\quad &\sum_{w=0}^{n-1}x_w,\label{eq:cilj}\\
- \text{pri pogojih}\quad
+ \text{pri omejitvah}\quad
  &\sum_{w\in D_{u,v}}x_w\geq1
  &&(0\leq u<v\leq n-1),\label{eq:pogoji}\\
  &x_w\in\{0,1\}
  &&(0\leq w\leq n-1).\nonumber
 \end{align}
-Model ima $n$ binarnih spremenljivk in $\binom n2$ pogojev za pare.
+Model ima $n$ binarnih spremenljivk in $\binom n2$ omejitev za pare.
+Formulacija temelji na prejšnjih ILP-pristopih~\cite{popovic,mazej}.
 Ker rotacija vseh indeksov ne spremeni grafa, lahko brez izgube splošnosti
 zahtevamo $x_0=1$. S tem odstranimo rotacijsko enakovredne rešitve in
 reševanje pospešimo.
 
 Program najprej izračuna ločevalce za pare oblike $(0,\delta)$. Vsi drugi
-pari so njihove rotacije, zato se model sestavi v času reda $O(n^2)$ in ne
-$O(n^3)$. Reševalnik HiGHS mora vrniti dokazani optimum z ničelno
-celoštevilsko vrzeljo. Dobljeno množico $W$ nato preverimo po drugi poti:
-znova izračunamo vseh $n$ podpisov iz formule~\eqref{eq:razdalja} in
-preverimo, da so paroma različni. Tako imamo hkrati dokaz optimalnosti iz
-ILP in neposreden certifikat, da vrnjena množica res razrešuje graf.
+pari so njihove rotacije, zato se pri fiksnem $d$ model sestavi v času reda
+$O(n^2)$, namesto da bi ločevalce za vsak par računale na novo v času reda
+$O(n^3)$. Od reševalnika HiGHS smo zahtevale dokazano optimalno rešitev z
+ničelno celoštevilsko vrzeljo. Dobljeno množico $W$ smo nato preverile še po
+drugi poti: znova smo izračunale vseh $n$ podpisov iz
+formule~\eqref{eq:razdalja} in preverile, da so paroma različni. Tako smo
+dobile hkrati dokaz optimalnosti iz ILP in neposreden certifikat, da vrnjena
+množica res razrešuje graf.
 
 \section{Računski eksperiment}
 
-Izračuni so bili izvedeni v SageMath 10.10 z reševalnikom HiGHS. Za eno
-instanco je bila uporabljena časovna omejitev 300 sekund. Vsaka končana
-instanca se je takoj zapisala v CSV skupaj z množico $W$, statusom,
-certifikatom in časi. Nadaljnja analiza uporablja samo vrstice s statusom
-\texttt{optimal} in uspešnim certifikatom.
+Izračune smo izvedle z reševalnikom HiGHS; uporabljeno programsko okolje je
+zabeleženo v vsaki vrstici CSV. Za vsako instanco smo uporabile časovno
+omejitev 300 sekund. Rezultat vsake končane instance se je takoj zapisal v
+CSV skupaj z množico $W$, statusom, certifikatom in izmerjenimi časi. Pri
+nadaljnji analizi smo uporabile samo vrstice s statusom \texttt{optimal} in
+uspešnim certifikatom.
 
 \begin{table}[ht]
 \centering
 \caption{Obseg dokazano optimalnih izračunov. Neuspešna instanca je prva
-naslednja vrednost $n$; njene vrednosti ne obravnavamo kot metrično dimenzijo.}
+naslednja vrednost $n$; njenega izida ne obravnavamo kot metrično dimenzijo.}
 \label{tab:obseg}
 \small
 \begin{tabular}{rrrrl@{\qquad}rrrrl}
@@ -166,7 +174,7 @@ naslednja vrednost $n$; njene vrednosti ne obravnavamo kot metrično dimenzijo.}
 $d$ & $n_{\min}$ & $n_{\max}$ & št. & naslednji izid &
 $d$ & $n_{\min}$ & $n_{\max}$ & št. & naslednji izid\\
 \midrule
-4  & 9  & 97  & 89  & napaka pri 98 & 10 & 21 & 134 & 114 & čas pri 135\\
+4  & 9  & 97  & 89  & neuspeh pri 98 & 10 & 21 & 134 & 114 & čas pri 135\\
 5  & 11 & 396 & 386 & čas pri 397   & 11 & 23 & 162 & 140 & čas pri 163\\
 6  & 13 & 132 & 120 & čas pri 133   & 12 & 25 & 135 & 111 & čas pri 136\\
 7  & 15 & 114 & 100 & čas pri 115   & 13 & 27 & 142 & 116 & čas pri 143\\
@@ -176,11 +184,15 @@ $d$ & $n_{\min}$ & $n_{\max}$ & št. & naslednji izid\\
 \end{tabular}
 \end{table}
 
+Oznaka ``čas'' v stolpcih z naslednjim izidom pomeni prekinitev zaradi
+časovne omejitve.
+
 Skupaj je v datoteki 1678 vrstic: 1666 optimalnih in certificiranih
-rezultatov, 11 časovnih prekinitev ter ena napaka reševalnika. Podvojene
-optimalne instance ne obstajajo. \textbf{Oznaka deljivosti:} zapis
+rezultatov ter 12 neuspešnih izračunov. Podvojene optimalne instance ne
+obstajajo. \textbf{Oznaka deljivosti:} zapis
 $a\mid b$ pomeni, da $a$ deli $b$, $a\nmid b$ pa, da $a$ ne deli $b$
-(npr. $3\mid12$ in $3\nmid13$). Znani formuli
+(npr. $3\mid12$ in $3\nmid13$). Znani formuli iz projektnih
+navodil~\cite{navodila}
 \begin{align}
  M_4(n)&=\left\lceil\frac{2n}{5}\right\rceil &&(n\geq10),\label{eq:d4}\\
  M_5(n)&=
@@ -191,7 +203,7 @@ $a\mid b$ pomeni, da $a$ deli $b$, $a\nmid b$ pa, da $a$ ne deli $b$
  &&(n\geq11)\label{eq:d5}
 \end{align}
 se ujemata z vsemi našimi rezultati na ustreznih območjih. To je osnovni
-regresijski preizkus pravilnosti programa.
+regresijski preizkus skladnosti programa.
 
 \section{Preverjanje Domneve 1}
 
@@ -209,7 +221,7 @@ Domneva~1 iz projektnih navodil postavlja spodnjo mejo
  \end{cases}
  \label{eq:meja}
 \end{equation}
-Trditev je $M_d(n)\geq B(n,d)$. Pri $d\equiv0\pmod3$ smo ulomek
+Trditev domneve je $M_d(n)\geq B(n,d)$. Pri $d\equiv0\pmod3$ smo ulomek
 računale eksaktno in ga nismo najprej zaokrožile. To je pomembno pri
 preverjanju enakosti.
 
@@ -221,7 +233,8 @@ primerih. V vseh in samo teh primerih velja zahtevani pogoj deljivosti:
  (2d-1)\mid n,&d\equiv0\pmod3.
  \end{cases}
 \]
-To je močna računska potrditev domneve, ni pa splošen matematični dokaz.
+To je močna računska podpora domnevi pri tej razlagi meje, ni pa splošen
+matematični dokaz.
 
 Tabela~\ref{tab:meja} pokaže nekaj računov. Stolpec ``razlika'' je
 $M_d(n)-B(n,d)$; ničla pomeni enakost.
@@ -370,16 +383,18 @@ Pri $d=9$ in $d=12$ so tabele ostankov daljše. Natančen zapis je
  \nonumber
 \end{align}
 
-Pragovi v tabeli niso izbrani poljubno. Pod njimi smo dobile izjeme;
-zadnje so pri $n=28$ za $d=8$, pri 35 za $d=9$, pri 50 za $d=10$, pri
-61 za $d=11$, pri 70 za $d=12$, za $d=13$ pri $n=104$ in za $d=14$ pri $n=106$. Za $d=6$ in $d=7$ formule držijo na
-celotnem izračunanem območju.
+Pragovi v tabeli niso izbrani poljubno. Pod njimi smo dobile izjeme; zadnje
+so pri $n=28$ za $d=8$, pri $n=35$ za $d=9$, pri $n=50$ za $d=10$, pri
+$n=61$ za $d=11$, pri $n=70$ za $d=12$, pri $n=104$ za $d=13$ in pri
+$n=106$ za $d=14$. Za $d=6$ in $d=7$ formule držijo na celotnem
+izračunanem območju.
 
 \subsection{Kako močno podatki podpirajo rekurzijo}
 
 Tabela~\ref{tab:rekurzija} neposredno preverja
 enačbo~\eqref{eq:rekurzija}. ``Primerjave po zadnjem odstopanju'' pomenijo
-število parov $(n,n+p_d)$, ki smo jih še lahko preverile po zadnji napaki.
+število parov $(n,n+p_d)$, ki smo jih še lahko preverile po zadnjem
+odstopanju.
 
 \begin{table}[ht]
 \centering
@@ -432,7 +447,7 @@ kar predstavlja 24 preverjenih parov v rekurziji
 $M_{13}(n+14)=M_{13}(n)+5$.
 Formulo zato vključujemo med računske domneve,
 čeprav je preverjeno območje krajše kot pri večini
-ostalih vrednosti $d$.
+drugih vrednosti $d$.
 
 Za $d=14$ je zadnja izjema pri $n=106$. Za vseh 27 zaporednih izračunanih
 vrednosti od $n=107$ do $n=133$ velja
@@ -452,14 +467,16 @@ brez matematičnega dokaza je še ne moremo obravnavati kot izrek.
 
 \subsection{Formule in Domneva 1}
 
-V vseh formulah je $c_0=0$. Pri $d\equiv0$ in $d\equiv1\pmod3$ je $p_d$
-enak periodi iz Domneve~1, zato formula pri $p_d\mid n$ da natanko
-$B(n,d)$. Pri $d\equiv2\pmod3$ je $p_d=3$ delitelj $d+1$ in enakost
-dobimo, ko $(d+1)\mid n$.
+V vseh formulah je $c_0=0$. Pri $d\equiv0\pmod3$ in
+$d\equiv1\pmod3$ je $p_d$ enak periodi iz Domneve~1, zato formula pri
+$p_d\mid n$ da natanko $B(n,d)$. Pri $d\equiv2\pmod3$ je $p_d=3$
+delitelj $d+1$ in enakost dobimo, ko $(d+1)\mid n$.
 
 Namesto izračunanih vrednosti smo zato z mejo primerjale kar formule.
-Razlika med formulo in mejo je periodična, zato zadošča preveriti dovolj
-dolg interval; vzele smo tisoč zaporednih vrednosti $n$ nad pragom $N_d$.
+Razlika med formulo in mejo je periodična: njena perioda je $p_d$ pri
+$d\equiv0,1\pmod3$ in $d+1$ pri $d\equiv2\pmod3$. Zadoščalo bi torej
+preveriti eno celotno periodo, za dodatno preverjanje pa smo vzele tisoč
+zaporednih vrednosti $n$ od praga $N_d$ naprej.
 
 \begin{table}[ht]
 \centering
@@ -482,26 +499,25 @@ $d$ & $p_d$ & $N_d$ & kršitve neenakosti & odstopanja od enakosti\\
 \bottomrule
 \end{tabular}
 
-\smallskip
-
 \end{table}
 
-Če formule iz tabele~\ref{tab:formule} veljajo, Domneva~1 skupaj s pogojem za enakost velja za
-vse $n\geq N_d$, in ne le na izračunanem območju.
+Če formule iz tabele~\ref{tab:formule} veljajo, Domneva~1 skupaj s pogojem
+za enakost velja za vse $n\geq N_d$, in ne le na izračunanem območju.
 
-Formule povedo nekaj tudi o primerih iz tabele~\ref{tab:zaokrozena}. Ti
-niso vezani na majhne $n$: pri $d=6$ je formula enaka $\lceil B(n,6)\rceil$
-pri ostankih $r\in\{3,4,6,7,9\}$, kjer $11\nmid n$. Enakost z zaokroženo
-mejo torej velja za neskončno mnogo $n$.
+Formule povedo nekaj tudi o primerih iz tabele~\ref{tab:zaokrozena}. Ti niso
+vezani na majhne $n$: pri $d=6$ je formula enaka
+$\lceil B(n,6)\rceil$ pri ostankih $r\in\{3,4,6,7,9\}$, kjer
+$11\nmid n$. Če formula velja za vse $n\geq13$, bo enakost z zaokroženo
+mejo zato veljala za neskončno mnogo $n$.
 
-\section{Zakaj za \texorpdfstring{$d=15$}{d = 15} še ne predlagamo formule}
+\section{Zakaj pri \texorpdfstring{$d=15$}{d = 15} še ne predlagamo formule}
 
 Za $d=15$ bi splošni vzorec zahteval
 \begin{equation}
  M_{15}(n+29)=M_{15}(n)+10.
  \label{eq:d15-rek}
 \end{equation}
-Izračunani sta celotni območji $31\leq n\leq114$. Zato lahko primerjamo
+Izračunano je celotno območje $31\leq n\leq114$. Zato lahko primerjamo
 55 parov, $31\leq n\leq85$. Razlike so povzete v tabeli.
 
 \begin{center}
@@ -555,7 +571,7 @@ coordinates {
 \end{tikzpicture}
 \caption{Neposreden preizkus rekurzije za $d=15$. Črtkana črta pri 10
 predstavlja vrednost, ki bi jo morala imeti vsaka razlika v
-enačbi~\eqref{eq:d15-rek}. Graf je le prikaz istega izračuna, ki je številčno
+enačbi~\eqref{eq:d15-rek}. Slika je le prikaz istega izračuna, ki je številčno
 povzet v tabeli nad njim.}
 \label{fig:d15}
 \end{figure}
@@ -564,26 +580,27 @@ Slika~\ref{fig:d15} ne dokazuje, da formula za $d=15$ ne obstaja. Pokaže
 le, da najpreprostejša pričakovana periodična formula na razpoložljivem
 območju še ni stabilna. Iz zadnjega bloka $86\leq n\leq114$ bi bilo sicer
 mogoče določiti 29 konstant $c_r$, vendar bi s tem samo opisale iste
-točke. Za resničen preizkus bi potrebovale vsaj naslednji blok
-$115\leq n\leq143$, ki ga trenutna petminutna časovna omejitev ni dosegla.
+točke. Za prepričljivejši preizkus bi potrebovale vsaj naslednji blok
+$115\leq n\leq143$, ki ga pri trenutni petminutni časovni omejitvi nismo
+dosegle.
 
 \section{Sklep}
 
-Eksaktni izračuni potrjujejo pravilnost implementacije na znanih formulah
-za $d=4,5$ in dajejo 1666 certificiranih vrednosti za $4\leq d\leq15$.
-Neenakost iz Domneve~1 velja v vseh izračunanih primerih, pogoj za enakost
-pa pri nezaokroženi meji. Najjasnejši novi računski rezultat so periodične
-formule za $6\leq d\leq14$, skupaj z opaženimi
-pragovi, od katerih naprej se ujemajo z vsemi razpoložljivimi podatki. Za $d=15$ matematične
-formule zaradi pomanjkanja podatkov nismo določile. Če bi jih uspeli dokazati, bi Domneva~1 skupaj z
-enakostjo veljala za vse $n\geq N_d$.
+Eksaktni izračuni se pri $d=4,5$ ujemajo z znanima formulama in dajejo 1666
+certificiranih vrednosti za $4\leq d\leq15$. Neenakost iz Domneve~1 velja v
+vseh izračunanih primerih, pri nezaokroženi meji pa se z rezultati ujema tudi
+navedeni pogoj za enakost. Najjasnejši novi računski rezultat so periodične
+formule za $6\leq d\leq14$ skupaj z opaženimi pragovi, od katerih naprej se
+ujemajo z vsemi razpoložljivimi podatki. Za $d=15$ matematične formule zaradi
+pomanjkanja podatkov nismo določile. Če bi te formule uspele dokazati, bi
+Domneva~1 skupaj s pogojem za enakost veljala za vse $n\geq N_d$.
 
-Naslednji matematični korak ni risanje daljših grafov, ampak dokaz
+Naslednji matematični korak ni priprava dodatnih prikazov, ampak dokaz
 rekurzij. Smiselna smer je konstruirati razrešujočo množico za $n+p_d$ iz
 množice za $n$ z natanko $a_d$ novimi vozlišči, nato pa dokazati ustrezno
-spodnjo mejo. Za $d=15$ je najprej potrebno pridobiti dodatne eksaktne
-vrednosti ali izboljšati model, saj trenutni podatki še ne ločijo med
-pozno stabilizacijo in drugačnim periodičnim vzorcem.
+spodnjo mejo. Za $d=15$ je treba najprej pridobiti dodatne eksaktne vrednosti
+ali izboljšati model, saj trenutni podatki še ne ločijo med pozno
+stabilizacijo in drugačnim periodičnim vzorcem.
 
 \begin{thebibliography}{9}
 \small
