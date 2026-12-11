@@ -325,7 +325,15 @@ kjer naravno izbiro koraka in prirastka predlaga Domneva~1:
  \qquad r=n\bmod p_d.
  \label{eq:splosna-formula}
 \end{equation}
-Konstanta $c_r$ je odvisna samo od ostanka $r$.
+Konstanta $c_r$ je odvisna samo od ostanka $r$. Določale smo jo na podlagi izračunanih
+vrednosti po zadnjem odstopanju od predlagane
+rekurzivne zveze, in sicer kot
+\[
+ c_r=M_d(n)-a_d\left\lfloor\frac{n}{p_d}\right\rfloor,
+ \qquad r=n\bmod p_d.
+\]
+Dobljene formule smo nato preverile na vseh razpoložljivih podatkih in določile zadnje odstopanje.
+Na podlagi tega smo ocenile začetno mejo veljavnosti posamezne formule.
 
 \subsection{Najbolj podprte formule}
 
@@ -464,6 +472,13 @@ vrednosti od $n=107$ do $n=133$ velja
 To je devet celih period dolžine 3 oziroma 24 preverjenih parov v rekurziji
 $M_{14}(n+3)=M_{14}(n)+1$. Formulo zato vključujemo med računske domneve;
 brez matematičnega dokaza je še ne moremo obravnavati kot izrek.
+
+Iz dobljenih rezultatov opazimo, da sta dolžina periode in prirastek metrične dimenzije odvisna
+od ostanka števila $d$ pri deljenju s 3. Posebej zanimiv je primer $d\equiv2\pmod3$, saj je pri vseh obravnavanih vrednostih $d$ dolžina
+periode enaka 3, prirastek metrične dimenzije
+pa 1. Domnevamo, da opažene rekurzivne zakonitosti veljajo
+tudi za večje vrednosti parametra $d$ in dovolj
+velike vrednosti $n$.
 
 \subsection{Formule in Domneva 1}
 
