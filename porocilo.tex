@@ -42,10 +42,9 @@ okolju SageMath. Izračunale smo 1666 dokazano optimalnih rešitev. V vseh
 primerih je vrnjeno množico dodatno preveril neodvisni pregled metričnih
 podpisov. Na izračunanem območju nismo našle protiprimera Domnevi~1; pogoj za
 enakost se ujema pri nezaokroženi meji, pri zaokroženi pa za
-$d\equiv0\pmod3$ ne. Za $6\leq d\leq12$ in $d=14$
-smo našle periodične formule, ki se ujemajo z vsemi rezultati od navedenega
-praga naprej. Za $d=13$ se kaže možna stabilizacija, vendar je preverjeno
-območje še kratko. Za $d=15$ razpoložljivi podatki še ne podpirajo
+$d\equiv0\pmod3$ ne. Za $6\leq d\leq14$ smo našle periodične formule,
+ki se ujemajo z vsemi rezultati od navedenega praga naprej. Pri $d=13$ je preverjeno območje
+nekoliko krajše, zato je ta domneva manj podprta z računskimi rezultati.Za $d=15$ razpoložljivi podatki še ne podpirajo
 zanesljive formule.
 \end{abstract}
 
@@ -337,6 +336,7 @@ $d$ & predlagana formula & najmanjši $n$ & največji $n$ & št. ujemanj\\
 10 & $M_{10}(n)=\lceil4n/11\rceil$ & 51 & 134 & 84\\
 11 & $M_{11}(n)=\lfloor n/3\rfloor+4$ za $3\nmid n$, sicer $n/3$ & 62 & 162 & 101\\
 12 & formula~\eqref{eq:d12} & 71 & 135 & 65\\
+13 & $M_{13}(n)=\lceil5n/14\rceil$ & 105 & 142 & 38\\
 14 & $M_{14}(n)=\lfloor n/3\rfloor+5$ za $3\nmid n$, sicer $n/3$ & 107 & 133 & 27\\
 \bottomrule
 \end{tabularx}
@@ -372,7 +372,7 @@ Pri $d=9$ in $d=12$ so tabele ostankov daljše. Natančen zapis je
 
 Pragovi v tabeli niso izbrani poljubno. Pod njimi smo dobile izjeme;
 zadnje so pri $n=28$ za $d=8$, pri 35 za $d=9$, pri 50 za $d=10$, pri
-61 za $d=11$ in pri 70 za $d=12$. Za $d=6$ in $d=7$ formule držijo na
+61 za $d=11$, pri 70 za $d=12$, za $d=13$ pri $n=104$ in za $d=14$ pri $n=106$. Za $d=6$ in $d=7$ formule držijo na
 celotnem izračunanem območju.
 
 \subsection{Kako močno podatki podpirajo rekurzijo}
@@ -404,9 +404,35 @@ $d$ & $p_d$ & $a_d$ & št. primerjav & odstopanja & po zadnjem odstopanju\\
 \end{tabular}
 \end{table}
 
-Za $d=13$ se od $n=105$ do 142 ujema kandidat
-$M_{13}(n)=\lceil5n/14\rceil$. Podprt je s 24 primerjavami rekurzije po
-zadnjem odstopanju, zato ga za zdaj obravnavamo kot predhodnega kandidata.
+Za $d=13$ smo pri preverjanju matematične formule
+dobile 27 izjem, pri čemer je zadnja pri $n=104$.
+Za vseh 38 zaporednih izračunanih vrednosti od
+$n=105$ do $n=142$ velja
+\[
+ M_{13}(n)=5\left\lfloor\frac n{14}\right\rfloor+c_r,
+ \qquad r=n\bmod14,
+ \qquad
+ c_r=
+ \begin{cases}
+ 0,&r=0,\\
+ 1,&r\in\{1,2\},\\
+ 2,&r\in\{3,4,5\},\\
+ 3,&r\in\{6,7,8\},\\
+ 4,&r\in\{9,10,11\},\\
+ 5,&r\in\{12,13\}.
+ \end{cases}
+\]
+Formulo lahko zapišemo tudi v krajši obliki
+\[
+ M_{13}(n)=\left\lceil\frac{5n}{14}\right\rceil.
+\]
+
+Na voljo imamo dve celotni periodi in del tretje,
+kar predstavlja 24 preverjenih parov v rekurziji
+$M_{13}(n+14)=M_{13}(n)+5$.
+Formulo zato vključujemo med računske domneve,
+čeprav je preverjeno območje krajše kot pri večini
+ostalih vrednosti $d$.
 
 Za $d=14$ je zadnja izjema pri $n=106$. Za vseh 27 zaporednih izračunanih
 vrednosti od $n=107$ do $n=133$ velja
@@ -451,19 +477,17 @@ $d$ & $p_d$ & $N_d$ & kršitve neenakosti & odstopanja od enakosti\\
 10 & 11 & 51  & 0 & 0\\
 11 & 3  & 62  & 0 & 0\\
 12 & 23 & 71  & 0 & 0\\
-13$^{*}$ & 14 & 105 & 0 & 0\\
+13 & 14 & 105 & 0 & 0\\
 14 & 3  & 107 & 0 & 0\\
 \bottomrule
 \end{tabular}
 
 \smallskip
-{\small $^{*}$ za $d=13$ gre za kandidata, ne za formulo iz
-tabele~\ref{tab:formule}.}
+
 \end{table}
 
-Če formule iz tabele~\ref{tab:formule} in kandidat za $d=13$ veljajo,
-Domneva~1 skupaj s pogojem za enakost velja za vse $n\geq N_d$, in ne le na
-izračunanem območju.
+Če formule iz tabele~\ref{tab:formule} veljajo, Domneva~1 skupaj s pogojem za enakost velja za
+vse $n\geq N_d$, in ne le na izračunanem območju.
 
 Formule povedo nekaj tudi o primerih iz tabele~\ref{tab:zaokrozena}. Ti
 niso vezani na majhne $n$: pri $d=6$ je formula enaka $\lceil B(n,6)\rceil$
@@ -548,9 +572,10 @@ $115\leq n\leq143$, ki ga trenutna petminutna časovna omejitev ni dosegla.
 Eksaktni izračuni potrjujejo pravilnost implementacije na znanih formulah
 za $d=4,5$ in dajejo 1666 certificiranih vrednosti za $4\leq d\leq15$.
 Neenakost iz Domneve~1 velja v vseh izračunanih primerih, pogoj za enakost
-pa pri nezaokroženi meji. Najjasnejši novi računski rezultat so periodične formule za
-$6\leq d\leq12$ in $d=14$, skupaj z opaženimi pragovi, od katerih naprej
-veljajo. Če bi jih uspeli dokazati, bi Domneva~1 skupaj z
+pa pri nezaokroženi meji. Najjasnejši novi računski rezultat so periodične
+formule za $6\leq d\leq14$, skupaj z opaženimi
+pragovi, od katerih naprej se ujemajo z vsemi razpoložljivimi podatki. Za $d=15$ matematične
+formule zaradi pomanjkanja podatkov nismo določile. Če bi jih uspeli dokazati, bi Domneva~1 skupaj z
 enakostjo veljala za vse $n\geq N_d$.
 
 Naslednji matematični korak ni risanje daljših grafov, ampak dokaz
